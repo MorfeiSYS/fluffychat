@@ -8,8 +8,8 @@ import 'dart:io';
 
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
-import 'package:flutter/foundation.dart';
 import 'package:fluffychat/utils/windows_launch_at_startup.dart';
+import 'package:flutter/foundation.dart';
 import 'package:matrix/matrix.dart';
 import 'package:path/path.dart' as p;
 import 'package:tray_manager/tray_manager.dart';
@@ -40,6 +40,12 @@ class DesktopWindowService with WindowListener, TrayListener {
       AppSettings.minimizeToSystemTray.value,
     );
     await _syncLaunchAtStartupFromSettings();
+  }
+
+  Future<void> showMainWindow() async {
+    if (!PlatformInfos.isWindows) return;
+    await windowManager.show();
+    await windowManager.focus();
   }
 
   Future<void> updateTrayLabels({
@@ -171,7 +177,7 @@ class DesktopWindowService with WindowListener, TrayListener {
   @override
   void onTrayIconMouseDown() {
     if (_trayActive) {
-      trayManager.popUpContextMenu();
+      unawaited(showMainWindow());
     }
   }
 
@@ -184,8 +190,7 @@ class DesktopWindowService with WindowListener, TrayListener {
 
   @override
   Future<void> onTrayIconDoubleClick() async {
-    await windowManager.show();
-    await windowManager.focus();
+    await showMainWindow();
   }
 
   @override
@@ -196,8 +201,7 @@ class DesktopWindowService with WindowListener, TrayListener {
   Future<void> _handleTrayMenuItem(MenuItem menuItem) async {
     switch (menuItem.key) {
       case 'show':
-        await windowManager.show();
-        await windowManager.focus();
+        await showMainWindow();
       case 'quit':
         _quitting = true;
         await windowManager.setPreventClose(false);

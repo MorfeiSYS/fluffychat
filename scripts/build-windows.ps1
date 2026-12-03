@@ -3,10 +3,15 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-flutter doctor
-flutter config --enable-windows-desktop
-flutter clean
-flutter pub get
+# Builds the Windows installer (wrapper). Prefer build-windows-installer.ps1.
 
-flutter build windows --release -v
+param(
+    [switch]$Clean
+)
 
+$ErrorActionPreference = "Stop"
+
+$invokeParams = @{}
+if ($Clean) { $invokeParams.Clean = $true }
+
+& (Join-Path $PSScriptRoot "build-windows-installer.ps1") @invokeParams

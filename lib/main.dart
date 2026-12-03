@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'dart:async';
+import 'dart:io';
 import 'dart:isolate';
 import 'dart:ui';
 
@@ -16,6 +17,9 @@ import 'package:fluffychat/utils/notifications/background_push.dart';
 import 'package:fluffychat/utils/notifications/notification_background_handler.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/utils/start_push_foreground_service.dart';
+import 'package:fluffychat/utils/windows_show_signal.dart';
+import 'package:fluffychat/utils/windows_single_instance.dart';
+import 'package:window_manager/window_manager.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_vodozemac/flutter_vodozemac.dart' as vod;
@@ -67,6 +71,22 @@ void main(List<String> args) => runZonedGuarded(() async {
 
   final store = await AppSettings.init();
   Logs().i('Welcome to ${AppSettings.applicationName.value} <3');
+
+  if (PlatformInfos.isWindows &&
+      !isIntegrationTest &&
+      !AppSettings.allowMultipleAppInstances.value) {
+    final shouldStart = await WindowsSingleInstance.tryStart();
+    if (!shouldStart) {
+      exit(0);
+    }
+  }
+
+  if (PlatformInfos.isWindows && !isIntegrationTest) {
+    await windowManager.ensureInitialized();
+    await WindowsShowSignal.startServer(
+      DesktopWindowService.instance.showMainWindow,
+    );
+  }
 
   kEnableMatrixSdkBenchmarks = AppSettings.benchmarksInLogs.value;
 

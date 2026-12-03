@@ -87,6 +87,10 @@ enum AppSettings<T> {
     false,
   ),
   minimizeToSystemTray<bool>('chat.fluffy.minimize_to_system_tray', false),
+  allowMultipleAppInstances<bool>(
+    'chat.fluffy.allow_multiple_app_instances',
+    false,
+  ),
   lastUpdateCheckDate<String>('chat.fluffy.last_update_check_date', ''),
   fallbackLiveKitInstance<String>('chat.fluffy.fallback_live_kit_instance', '');
 

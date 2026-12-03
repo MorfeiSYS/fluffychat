@@ -2889,5 +2889,7 @@
     "minimizeToSystemTray": "Сворачивать в область уведомлений",
     "minimizeToSystemTrayDescription": "Оставлять приложение в трее при сворачивании или закрытии окна",
     "trayShowWindow": "Показать окно",
-    "quitApplication": "Выход"
+    "quitApplication": "Выход",
+    "allowMultipleAppInstances": "Разрешить несколько копий приложения",
+    "allowMultipleAppInstancesDescription": "Если выключено, повторный запуск выводит существующее окно на передний план. Действует со следующего запуска."
 }

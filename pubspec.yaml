@@ -96,6 +96,7 @@ dependencies:
   wakelock_plus: ^1.8.0
   win32_registry: ^3.0.3
   window_manager: ^0.5.1
+  window_to_front: ^0.0.4
 
 dev_dependencies:
   dart_code_linter: ^4.4.4

@@ -2878,5 +2878,7 @@
     "minimizeToSystemTray": "Minimize to notification area",
     "minimizeToSystemTrayDescription": "Keep running in the tray when you minimize or close the window",
     "trayShowWindow": "Show window",
-    "quitApplication": "Quit"
+    "quitApplication": "Quit",
+    "allowMultipleAppInstances": "Allow multiple instances",
+    "allowMultipleAppInstancesDescription": "When off, starting the app again brings the existing window to the front. Takes effect on the next launch."
 }

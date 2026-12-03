@@ -6,6 +6,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
 ## v2.11.6
+- build: PowerShell scripts for Windows installer (build-windows-installer.ps1, env helper)
+- fix: Windows tray left-click shows window; second launch raises hidden tray window
+- fix: Windows settings open in settings column; show-signal for single instance
+- feat: Windows setting to allow multiple app instances (single-instance by default)
 - feat: Windows autostart and minimize-to-tray settings (tray icon, close/minimize)
 - build: (deps): add tray_manager, window_manager, win32_registry (autostart)
 - build: (deps): bump cupertino_ui from 1.1.4 to 1.1.6 (dependabot[bot])
