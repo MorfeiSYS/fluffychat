@@ -18,6 +18,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../widgets/mxc_image_viewer.dart';
 import 'settings.dart';
+import 'windows_desktop_settings_tiles.dart';
 
 class SettingsView extends StatelessWidget {
   final SettingsController controller;
@@ -257,6 +258,8 @@ class SettingsView extends StatelessWidget {
               title: Text(L10n.of(context).about),
               onTap: () => PlatformInfos.showDialog(context),
             ),
+            if (PlatformInfos.isWindows)
+              const WindowsDesktopSettingsTiles(),
             Divider(color: theme.dividerColor),
             ListTile(
               leading: const Icon(Icons.logout_outlined),

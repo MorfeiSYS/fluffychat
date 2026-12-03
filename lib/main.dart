@@ -10,6 +10,7 @@ import 'dart:ui';
 import 'package:collection/collection.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/utils/client_manager.dart';
+import 'package:fluffychat/utils/desktop_window_service.dart';
 import 'package:fluffychat/utils/error_reporter.dart';
 import 'package:fluffychat/utils/notifications/background_push.dart';
 import 'package:fluffychat/utils/notifications/notification_background_handler.dart';
@@ -138,6 +139,14 @@ Future<void> startGui(List<Client> clients, SharedPreferences store) async {
       JustAudioMediaKit.ensureInitialized();
     } catch (e, s) {
       Logs().w('Unable to initialize media_kit, audio playback disabled', e, s);
+    }
+  }
+
+  if (PlatformInfos.isWindows) {
+    try {
+      await DesktopWindowService.instance.init();
+    } catch (e, s) {
+      Logs().w('Unable to initialize Windows desktop window service', e, s);
     }
   }
 

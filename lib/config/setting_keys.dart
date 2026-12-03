@@ -82,6 +82,11 @@ enum AppSettings<T> {
   autoSendErrorReports<bool?>('chat.fluffy.auto_send_eror_reports', null),
   knownErrorHashes<List<String>>('chat.fluffy.known_crash_hashes', []),
   checkForUpdates<bool>('chat.fluffy.check_for_updates', true),
+  launchAtWindowsStartup<bool>(
+    'chat.fluffy.launch_at_windows_startup',
+    false,
+  ),
+  minimizeToSystemTray<bool>('chat.fluffy.minimize_to_system_tray', false),
   lastUpdateCheckDate<String>('chat.fluffy.last_update_check_date', ''),
   fallbackLiveKitInstance<String>('chat.fluffy.fallback_live_kit_instance', '');
 

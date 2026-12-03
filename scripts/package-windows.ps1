@@ -18,6 +18,13 @@ if (-not (Test-Path "$buildDir\fluffychat.exe")) {
     throw "No Windows build found in $buildDir. Run 'flutter build windows' first."
 }
 
+$iconSource = "windows\runner\resources\app_icon.ico"
+if (Test-Path $iconSource) {
+    $resourcesDir = Join-Path $buildDir "resources"
+    New-Item -ItemType Directory -Force -Path $resourcesDir | Out-Null
+    Copy-Item $iconSource (Join-Path $resourcesDir "app_icon.ico") -Force
+}
+
 # Version from pubspec.yaml without the build number, e.g. 2.9.5
 $version = ((Select-String -Path pubspec.yaml -Pattern '^version:\s*(.+)$').Matches[0].Groups[1].Value -split '\+')[0].Trim()
 

@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
 ## v2.11.6
+- feat: Windows autostart and minimize-to-tray settings (tray icon, close/minimize)
+- build: (deps): add tray_manager, window_manager, win32_registry (autostart)
 - build: (deps): bump cupertino_ui from 1.1.4 to 1.1.6 (dependabot[bot])
 - build: (deps): bump docker/login-action from 4.7.0 to 4.8.0 (dependabot[bot])
 - build: (deps): bump flutter_local_notifications from 22.3.3 to 23.0.0 (dependabot[bot])
